@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seguimiento en Tiempo Real</title>
+  <link rel="stylesheet" href="estilo.css" />
+  
+  <!-- CSS de Leaflet -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="navbar-content">
+      <div class="navbar-logo">
+        <img src="logoDefinitivo.png" alt="Brauz Logo" class="logo-imagen" />
+      </div>
+      <ul class="navbar-links">
+        <li><a href="index.html#inicio">Inicio</a></li>
+        <li><a href="index.html#nosotros">Nosotros</a></li>
+        <li><a href="index.html#servicios">Servicios</a></li>
+      </ul>
+      <a href="Cotiza.html" class="btn-cotiza">Cotiza ahora</a>
+    </div>
+  </nav>
+
+  <main>
+    <h1 style="text-align:center; margin-top:2rem">Seguimiento del camión en tiempo real</h1>
+    <div id="map" style="height: 100vh; width: 100%;"></div>
+  </main>
+
+  <!-- Scripts -->
+  <!-- Script de Leaflet -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  ></script>
+
+  <!-- Firebase config y lógica del mapa -->
+  <script type="module" src="firebase-config.js"></script>
+  <script type="module" src="script.js"></script>
+
+  <footer class="footer" style="position: fixed; bottom: 0; left: 0; width: 100%;">
+    <p>&copy; 2025 Brauz Transportes | Todos los derechos reservados</p>
+  </footer>
+</body>
+</html>

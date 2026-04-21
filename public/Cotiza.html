@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cotiza Ahora - Brauz Transportes</title>
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+  
+
+  <nav class="navbar">
+    <div class="navbar-content">
+      <div class="navbar-logo">
+        <img src="logoDefinitivo.png" alt="Brauz Logo" class="logo-imagen" />
+      </div>
+      <ul class="navbar-links">
+        <li><a href="index.html#inicio">Inicio</a></li>
+        <li><a href="index.html#nosotros">Nosotros</a></li>
+        <li><a href="index.html#servicios">Servicios</a></li>
+      </ul>
+      <a href="Cotiza.html" class="btn-cotiza">Cotiza ahora</a>
+    </div>
+  </nav>
+
+  <section class="cotiza-section">
+    <div class="cotiza-container">
+      <div class="cotiza-formulario">
+        <h2>FORMULARIO DE COTIZACIÓN</h2>
+        <p>Llena los datos y recibirás por correo los enlaces correspondientes.</p>
+        <form id="formPedido">
+          <label for="nombre">Tu Nombre</label>
+          <input type="text" id="nombre" name="nombre" required>
+
+          <label for="telefono">Teléfono</label>
+          <input type="tel" id="telefono" name="telefono" required>
+
+          <label for="origen">Dirección de origen</label>
+          <input type="text" id="origen" name="origen" required>
+
+          <label for="destino">Dirección de destino</label>
+          <input type="text" id="destino" name="destino" required>
+
+          <label for="detalles">Detalles del servicio</label>
+          <input type="text" id="detalles" name="detalles" required>
+
+          <label for="correo">Correo </label>
+          <input type="email" id="correo" name="correo" required>
+
+          <button type="submit" class="btn-enviar">ENVIAR</button>
+        </form>
+      </div>
+
+      <div class="cotiza-contacto">
+        <h2>DATOS DE CONTACTO</h2>
+        <p><strong>Sede Principal:</strong> Av. Villaran Nº 1104 - San Juan de Miraflores</p>
+        <p><strong>Sucursal:</strong> Jr. Gonzales Prada Nº 676 - San Juan de Miraflores</p>
+        <p><strong>Fijo / Tienda:</strong> (01) 4480683 / (01) 4480218</p>
+        <p><strong>Teléfonos celulares:</strong><br>
+          <span style="color:#0a3a3a;"><strong>+51 933 411 868</strong></span> Entel<br>
+        </p>
+        <p><strong>E-mail:</strong> brauztransorte@gmail.com</p>
+
+        <div class="cotiza-redes">
+          <h3>Visita nuestras redes sociales</h3>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <a href="https://www.facebook.com/brauz.transportes?locale=es_LA" target="_blank" title="Facebook" style="display: flex; align-items: center; gap: 8px;">
+              <img src="fb.png" alt="Facebook" style="width:32px;height:32px;">
+              <span>@brauz.transporte</span>
+            </a>
+            <a href="https://www.tiktok.com/@carga_mudanzas_lima" target="_blank" title="TikTok" style="display: flex; align-items: center; gap: 8px;">
+              <img src="tt.png" alt="TikTok" style="width:32px;height:32px;">
+              <span>@carga_mudanzas_lima</span>
+            </a>
+          </div>
+          <p>¡Síguenos para más novedades y promociones!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2025 Brauz Transportes | Todos los derechos reservados</p>
+    <p>Correo: contacto@brauztransp.com | Teléfono: +51 933 411 868</p>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
+    import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDaUCZLWzTaF1hv0OLt-y-kWNyFJTYGeaE",
+      authDomain: "seguimiento-9b941.firebaseapp.com",
+      projectId: "seguimiento-9b941",
+      storageBucket: "seguimiento-9b941.appspot.com",
+      messagingSenderId: "134071533585",
+      appId: "1:134071533585:web:a97f4692a949b94b4431b0",
+      measurementId: "G-Q5BGBPH6J4",
+      databaseURL: "https://seguimiento-9b941-default-rtdb.firebaseio.com"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const database = getDatabase(app);
+
+    document.getElementById("formPedido").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById("nombre").value;
+      const telefono = document.getElementById("telefono").value;
+      const origen = document.getElementById("origen").value;
+      const destino = document.getElementById("destino").value;
+      const detalles = document.getElementById("detalles").value;
+      const correo = document.getElementById("correo").value;
+
+      const id = "pedido" + Date.now();
+      await set(ref(database, id), {
+        nombre,
+        telefono,
+        origen,
+        destino,
+        detalles,
+        lat: 0,
+        lng: 0
+      });
+
+      const linkSeguimiento = `https://seguimiento-9b941.web.app/seguimiento.html?id=${id}`;
+      const linkConductor = `https://seguimiento-9b941.web.app/emisor.html?id=${id}`;
+
+      const formData = new FormData();
+      formData.append("message", `Nuevo pedido: ${id}\nCliente: ${nombre}\nTel: ${telefono}\nOrigen: ${origen}\nDestino: ${destino}\n\nLinks:\nCliente: ${linkSeguimiento}\nConductor: ${linkConductor}`);
+      formData.append("email", correo);
+
+      // Enviar el email por Getform
+      fetch("https://getform.io/f/bolorrka", {
+        method: "POST",
+        body: formData
+      }).then(() => alert("Pedido registrado. Se enviaron los links al correo del conductor."));
+    });
+  </script>
+</body>
+</html>
